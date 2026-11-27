@@ -550,3 +550,7 @@ details.fold-inline[open] > summary { margin-bottom: 8px; }
 .terms-line { font-size: .98rem; }
 .numbers-toggle { align-self: flex-start; }
 .tab-new { display: inline-block; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: var(--or); vertical-align: .45em; }
+
+/* the rating ask and the profile link (src/ui/itch.js) */
+.rate-ask .btn { margin-left: .4em; padding: .2em .7em; min-height: 0; }
+.more { text-align: center; }

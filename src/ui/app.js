@@ -27,6 +27,7 @@ import { hintCard, dismissHint, setHints } from './hints.js';
 import { renderHearth } from './hearth.js';
 import { hasMet } from '../engine/hearth.js';
 import { pref, setPref } from './prefs.js';
+import { GAME_URL, PROFILE_URL } from './itch.js';
 import { footSquireCall } from '../engine/derive.js';
 import { meleeMenOption } from '../engine/tourney.js';
 import { renderDay, renderMelee, renderRansom, renderFoot, renderFootResult } from './days.js';
@@ -95,6 +96,7 @@ function renderTitle() {
     <p class="small faint build-note">A whole life, from your spurs to the last page of your Book of Feats: the circuit
       and its rivals, the mêlée and the barriers, the court, ten years to a civil war, the Company of the Swan, vows, the
       fairs, and the Book of Lothmere.</p>
+    <p class="small faint more"><a href="${PROFILE_URL}" target="_blank" rel="noopener">More historical games by Heirs of Ruin</a></p>
   </div>`;
 }
 
@@ -295,12 +297,28 @@ function renderNow() {
     return `${refusal}${note}${body}`;
   }
   if (state.fair) return `${refusal}${note}${renderFair(state, ui)}`;
-  if (state.phase === PHASE.WINTER) return `${refusal}${note}${renderWinter(state, ui)}`;
+  if (state.phase === PHASE.WINTER) return `${refusal}${note}${state.year === 1 ? rateAsk('first-stop') : ''}${renderWinter(state, ui)}`;
   return `${refusal}${note}${renderMonth(state, ui)}`;
 }
 
 const ENDING_WORD = { ruined: 'ruined', dead: 'dead', exiled: 'exiled', retired: 'retired' };
 const ENDING_TITLE = { ruined: 'Ruined', dead: 'Dead in the war', exiled: 'Exiled' };
+
+// The rating ask (Game-Workshop game-release references/store-page.md): once at the first winter's accounts, once on
+// the last page. Each is shown once: the pref holds the knight (seed) that first showed it until it is closed or rated.
+const RATE_TEXT = {
+  'first-stop': 'A year on the circuit. If you are enjoying it, a rating on itch.io helps other people find it.',
+  end: 'If this life stayed with you, a rating on itch.io helps other people find it.',
+};
+// rate:first-stop (the first winter's accounts) and rate:end (the last page): tools/check-store.mjs
+function rateAsk(at) {
+  const key = at === 'end' ? 'rateEnd' : 'rateFirst';
+  const was = pref(key, null);
+  if (was === 'done') return '';
+  if (was === null) setPref(key, state.seed);
+  else if (was !== state.seed) return '';
+  return `<p class="card small rate-ask" data-rate="${at}">${RATE_TEXT[at]} <a href="${GAME_URL}" target="_blank" rel="noopener" data-act="rate-done" data-rate-key="${key}">Rate it on itch.io</a> <button class="btn" data-act="rate-done" data-rate-key="${key}">Not now</button></p>`;
+}
 
 function renderEnding() {
   const o = state.outcome;
@@ -324,7 +342,9 @@ function renderEnding() {
       <dt>Honour</dt><dd>${state.honour}</dd>
     </dl>
     <p class="small faint">The whole of it is in the Book of Feats and the chronicle, on the tabs above.</p>
+    ${rateAsk('end')}
     <button class="btn primary wide" data-act="new-after-end">A new knight</button>
+    <p class="small faint more"><a href="${PROFILE_URL}" target="_blank" rel="noopener">More historical games by Heirs of Ruin</a></p>
   </section>`;
 }
 
@@ -558,6 +578,7 @@ app.addEventListener('click', (e) => {
       case 'hire-archer': act(hireArcher); top = false; break;
       case 'dismiss-archer': act(dismissArcher); top = false; break;
       case 'hints-off': setHints(false); top = false; break;
+      case 'rate-done': setPref(d.rateKey, 'done'); top = false; break;
       case 'council': act(answerCouncil); break;
       case 'petition': act(petitionCrown); top = false; break;
       case 'hints-on': setHints(true); ui.tab = 'now'; break;
