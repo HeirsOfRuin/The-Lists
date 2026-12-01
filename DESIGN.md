@@ -403,3 +403,22 @@ before the court, and the card engine planned for phase 3 arrived here.
 5. **Two instruments.** `test/` asks whether something is true. `sim/` asks
    whether it is balanced, and it refuses to report on a run that did not
    progress.
+
+---
+
+## Decisions log
+
+Newest first. Quote the author; give the numbers with their run counts. Begun
+2026-12-01: decisions before then are in the phase notes above and in the
+commit messages.
+
+| Date | Decision |
+|---|---|
+
+## Rejected (do not re-propose)
+
+Ideas Josh turned down, newest first, with his words and the reason. Read
+before suggesting anything.
+
+| Date | Rejected | Josh | Instead |
+|---|---|---|---|
