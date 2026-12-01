@@ -11,8 +11,9 @@ career's first month). Installable from Pages, rebuilt on every push; itch
 zips and store page by `tools/itch.mjs`. Save version 7.
 
 ## Waiting on the author
-- Nothing recorded. The build plan in `DESIGN.md` section 10 ends at phase 9;
-  what comes next is Josh's to say.
+- Nothing. Josh, 2026-12-01: "They are being played online and may be updated
+  in the future." No feature work is planned past phase 9b; a change comes
+  from Josh, and every change protects players' saves.
 
 ## Open
 - `.gitignore` lacks the scaffold's patterns: `tools/_*`, `*.tmp.*`, `out/`,
@@ -25,6 +26,7 @@ zips and store page by `tools/itch.mjs`. Save version 7.
 - No decisions log before 2026-12-01: DESIGN's new table starts empty.
 
 ## Recently done (newest first)
+- 2026-12-01: Josh's word on what comes next, in STATUS and the decisions log.
 - 2026-12-01: this file, CLAUDE.md, a decisions log and Rejected table in DESIGN.
 - 2026-10-26: Pages refuses an incomplete site and deploys only from the
   default branch; `npm run check`.

@@ -414,6 +414,7 @@ commit messages.
 
 | Date | Decision |
 |---|---|
+| 2026-12-01 | **Played online; may be updated.** Asked what comes next after phase 9b, Josh: "They are being played online and may be updated in the future." No feature work is planned; any change protects players' saves (version 7, fixtures 1 to 6). |
 
 ## Rejected (do not re-propose)
 
